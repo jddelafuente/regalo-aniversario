@@ -2,10 +2,10 @@
 const ANCHO_PANTALLA = 600;
 const ALTO_PANTALLA = 600;
 
-const MAX_VELOCIDAD_CORAZON = 15;
-const MAX_VELOCIDAD_ENEMIGO = 12;
-const PUNTOS_PARA_ACELERAR = 5;
-const PUNTUACION_PREMIO = 50; // DÍA FINAL: Puntuación para el premio
+const MAX_VELOCIDAD_CORAZON = 70;
+const MAX_VELOCIDAD_ENEMIGO = 60;
+const PUNTOS_PARA_ACELERAR = 2;
+const PUNTUACION_PREMIO = 70; // DÍA FINAL: Puntuación para el premio
 
 // Colores
 const COLOR_FONDO = "#FFF9FA"; // Usamos el color base del HTML/CSS
@@ -34,7 +34,7 @@ const gameOverTitle = document.getElementById('game-over-title');
 // --- VARIABLES DEL JUEGO (Inicializadas a 0 o false) ---
 let score = 0;
 let vidas = 3;
-let velocidadCorazon = 5;
+let velocidadCorazon = 8;
 let velocidadEnemigo = 4;
 let velocidadJugador = 8; // Velocidad del jugador para teclado/touch
 let juegoActivo = false; // Controla si el juego está corriendo
@@ -150,8 +150,8 @@ function checkCollision(obj1, obj2) {
 function resetGame() {
     score = 0;
     vidas = 3;
-    velocidadCorazon = 5;
-    velocidadEnemigo = 4;
+    velocidadCorazon = 8;
+    velocidadEnemigo = 8;
 
     jugador.x = (ANCHO_PANTALLA - jugador.width) / 2;
     jugador.y = ALTO_PANTALLA - jugador.height - 30;
