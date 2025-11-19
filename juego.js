@@ -5,7 +5,7 @@ const ALTO_PANTALLA = 600;
 const MAX_VELOCIDAD_CORAZON = 70;
 const MAX_VELOCIDAD_ENEMIGO = 60;
 const PUNTOS_PARA_ACELERAR = 2;
-const PUNTUACION_PREMIO = 70; // DÍA FINAL: Puntuación para el premio
+const PUNTUACION_PREMIO = 100; // DÍA FINAL: Puntuación para el premio
 
 // Colores
 const COLOR_FONDO = "#FFF9FA"; // Usamos el color base del HTML/CSS
