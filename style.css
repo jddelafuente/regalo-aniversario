@@ -1,0 +1,122 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #FFF9FA; /* Rosa muy pálido */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ocupa toda la altura de la pantalla */
+}
+
+.contenedor-principal {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(230, 164, 180, 0.2); /* Sombra suave rosa */
+    width: 90%;
+    max-width: 400px; /* Para que no se vea gigante en PC */
+}
+
+.titulo {
+    color: #5C3A47;
+    margin-bottom: 30px;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.icono-titulo {
+    width: 30px;
+    height: 30px;
+}
+
+/* Estilo de los botones (Igual que tu PyQt5) */
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0;
+    background-color: #E6A4B4; /* Rosa principal */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+button:active {
+    transform: scale(0.98); /* Efecto de presión */
+    background-color: #C67A8A;
+}
+
+/* --- ESTILOS DE LA VENTANA EMERGENTE (MODAL) --- */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4); /* Fondo oscuro transparente */
+    animation: fadeIn 0.3s;
+}
+
+.modal-contenido {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 350px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-contenido img {
+    width: auto;           /* Deja que el ancho se ajuste solo */
+    max-width: 100%;       /* Pero que nunca se salga del cuadro */
+    
+    /* ¡ESTO ES LO NUEVO! */
+    max-height: 50vh;      /* La foto nunca será más alta que el 50% de la pantalla */
+    object-fit: contain;   /* Asegura que la foto no se deforme ni se estire */
+    
+    display: block;        /* Para poder centrarla */
+    margin: 0 auto 15px;   /* Centrada y con margen abajo */
+    border-radius: 10px;
+}
+
+/* Opcional: Hacemos la X de cerrar más grande para el dedo en iPad */
+.cerrar {
+    color: #aaa;
+    float: right;
+    font-size: 40px; /* Más grande para tocar fácil con el dedo */
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px; /* Ajuste para alinear */
+}
+
+.modal-contenido p {
+    font-size: 18px;
+    color: #333;
+    line-height: 1.5;
+}
+
+
+
+@keyframes fadeIn {
+    from {opacity: 0} 
+    to {opacity: 1}
+}

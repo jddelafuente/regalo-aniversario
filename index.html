@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz aniversario !!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="corazon.png">
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <h1 class="titulo">
+            ¡Feliz Aniversario! 
+            <img src="corazon.png" alt="Corazón" class="icono-titulo">
+        </h1>
+
+        <div class="menu-botones">
+            <button onclick="mostrarRazon()"> Una razón por la que te amo</button>
+            <button onclick="mostrarRecuerdo()">Nuestros recuerdos del año</button>
+            <button onclick="irAlJuego()">Un minijuego</button>
+        </div>
+    </div>
+
+    <div id="miModal" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+            <img id="modal-imagen" src="" alt="Recuerdo" style="display:none;">
+            <p id="modal-texto"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

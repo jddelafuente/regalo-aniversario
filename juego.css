@@ -1,0 +1,110 @@
+body {
+    margin: 0;
+    overflow: hidden; /* Esconde el scroll */
+    background-color: #FFF9FA; /* Mismo rosa pálido */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    border: 5px solid #E6A4B4; /* Borde rosa alrededor del juego */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+#gameCanvas {
+    display: block; /* Elimina márgenes extra */
+    background-color: #ffe6f0; /* Fondo más oscuro para el juego */
+}
+
+/* Estilos comunes para las pantallas de inicio/fin */
+/* --- CAMBIO EN JUEGO.CSS --- */
+
+/* 1. Ocultamos TODAS las pantallas por defecto */
+.game-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    
+    display: none; /* <--- ¡AQUÍ ESTÁ EL CAMBIO IMPORTANTE! (Antes era flex) */
+    
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+/* 2. Hacemos visible SOLO la pantalla de inicio */
+#start-screen {
+    display: flex;
+}
+#start-screen h1 {
+    color: #5C3A47;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+#start-screen p {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+#game-over-screen h1 {
+    color: #D68A9A; /* Rojo suave para game over */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+#game-over-screen p, #prize-screen p {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+#prize-screen h1 {
+    color: #5C3A47; /* Color de título para el premio */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+#prize-image {
+    max-width: 80%;
+    max-height: 200px; /* Limita el tamaño del vale */
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+
+/* Estilo de los botones */
+.game-screen button {
+    background-color: #E6A4B4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 80%; /* Para que los botones se vean bien en móvil */
+    max-width: 250px;
+}
+
+.game-screen button:hover {
+    background-color: #D68A9A;
+}
+
+.game-screen button:active {
+    transform: scale(0.98);
+}
