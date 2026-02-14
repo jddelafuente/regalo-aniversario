@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una pregunta importante... 💖</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6f2; /* Rosa muy suave */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Para que no salgan barras de scroll */
+        }
+
+        .contenedor {
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* La imagen del osito/gato (puedes cambiar el src) */
+        img {
+            width: 200px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px; /* Espacio entre botones */
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #btn-si {
+            background-color: #28a745; /* Verde éxito */
+            color: white;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        #btn-no {
+            background-color: #dc3545; /* Rojo error */
+            color: white;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        /* Mensaje final oculto */
+        #mensaje-final {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <div id="pantalla-pregunta">
+            <h1>¿Quieres ser mi Valentines? 🌹</h1>
+            <div class="botones">
+                <button id="btn-si" onclick="aceptar()">Siii!</button>
+                <button id="btn-no" onclick="negar()">No</button>
+            </div>
+        </div>
+
+        <div id="mensaje-final">
+            <h1>YUPI YEIIIIII</h1>
+            <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Celebración">
+            <br>
+            <button onclick="window.location.href='index.html'" style="background-color: #d63384; color: white; margin-top: 20px;">Volver al Menú</button>
+        </div>
+    </div>
+
+    <script>
+        let contadorNo = 0;
+        const frasesNo = [
+            "Segura?",
+            "De verdad?",
+            "De veritas de veritas?",
+            "Eres malita",
+            "Yapo bebina",
+            "Porfi",
+            "Di que sí!"
+        ];
+
+        function negar() {
+            contadorNo++;
+            
+            // 1. Hacer crecer el botón SÍ
+            let btnSi = document.getElementById("btn-si");
+            let estiloActual = window.getComputedStyle(btnSi);
+            let fontSizeActual = parseFloat(estiloActual.fontSize);
+            let paddingActual = parseFloat(estiloActual.padding);
+            
+            // Aumentamos tamaño
+            btnSi.style.fontSize = (fontSizeActual * 1.5) + "px";
+            btnSi.style.padding = (paddingActual * 1.2) + "px";
+
+            // 2. Cambiar texto del botón NO
+            let btnNo = document.getElementById("btn-no");
+            
+            if (contadorNo < frasesNo.length) {
+                btnNo.innerText = frasesNo[contadorNo];
+            } else {
+                btnNo.innerText = "¡Ya di que sí!";
+            }
+
+            // Opcional: Hacer el botón NO más pequeño hasta desaparecer
+            /* let opacity = 1 - (contadorNo * 0.1);
+            if (opacity < 0) opacity = 0;
+            btnNo.style.opacity = opacity;
+            */
+        }
+
+        function aceptar() {
+            document.getElementById("pantalla-pregunta").style.display = "none";
+            document.getElementById("mensaje-final").style.display = "block";
+            
+            // Opcional: Lanza confeti si quisieras agregar una librería después
+        }
+    </script>
+</body>
+</html>
